@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wellness Helper 🌸</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #fff0f5, #e0c3fc);
+      min-height: 100vh;
+    }
+    .card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+    }
+    a {
+      color: #ec4899;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🌸 Cute Dropdown Styling */
+    select {
+      appearance: none;
+      background: linear-gradient(135deg, #fbcfe8, #fdf2f8, #e9d5ff);
+      border: 2px solid #f472b6;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      width: 100%;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6b21a8;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
+      transition: all 0.2s ease-in-out;
+      cursor: pointer;
+    }
+
+    select:hover {
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.35);
+      transform: scale(1.02);
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #ec4899;
+      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.3);
+    }
+
+    /* Custom dropdown arrow */
+    select::-ms-expand {
+      display: none;
+    }
+    .select-wrapper {
+      position: relative;
+    }
+    .select-wrapper::after {
+      font-size: 0.9rem;
+      color: #ec4899;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-6">
+  <div class="bg-white rounded-3xl shadow-xl p-8 max-w-4xl w-full border-4 border-pink-200">
+    <h1 class="text-4xl font-bold text-pink-600 mb-6 text-center">💖 Girl’s Wellness Helper 💖</h1>
+    <p class="text-center text-gray-600 mb-6">Select your problem & country to see remedies and recommended products!</p>
+
+    <!-- Problem Selector -->
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="select-wrapper">
+        <label class="block mb-2 text-lg font-medium text-gray-700">🌸 What’s bothering you?</label>
+        <select id="problem">
+          <option value=""> What's your problem queen? </option>
+          <option value="stress">Stress 😥</option>
+          <option value="hairloss">Hair Loss 💇‍♀️</option>
+          <option value="acne">Acne 🌼</option>
+          <option value="pimples">Pimples 😳</option>
+          <option value="dandruff">Dandruff ❄️</option>
+          <option value="darkcircles">Dark Circles 👀</option>
+          <option value="periodpain">Period Pain 🌙</option>
+          <option value="dryskin">Dry Skin 🧴</option>
+          <option value="oilyface">Oily Face ✨</option>
+          <option value="chappedlips">Chapped Lips 💋</option>
+          <option value="splitends">Split Ends ✂️</option>
+          <option value="weightgain">Weight Gain ⚖️</option>
+          <option value="weightloss">Weight Loss 🏃‍♀️</option>
+          <option value="selfconfidence">Low Confidence 🌟</option>
+        </select>
+      </div>
+
+      <!-- Country Selector -->
+      <div class="select-wrapper">
+        <label class="block mb-2 text-lg font-medium text-gray-700">🌍 Where are you from?</label>
+        <select id="country">
+          <option value=""> Select your country </option>
+          <option value="Philippines">Philippines</option>
+          <option value="USA">USA</option>
+          <option value="UK">UK</option>
+          <option value="India">India</option>
+          <option value="Canada">Canada</option>
+          <option value="Australia">Australia</option>
+          <option value="Japan">Japan</option>
+          <option value="South Korea">South Korea</option>
+          <option value="France">France</option>
+          <option value="Germany">Germany</option>
+          <option value="Italy">Italy</option>
+          <option value="Brazil">Brazil</option>
+          <option value="Mexico">Mexico</option>
+          <option value="Spain">Spain</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="hidden mt-6 p-6 border-2 border-pink-200 rounded-2xl bg-pink-50 card"></div>
+  </div>
+
+
+
+  <script>
+    const data = {
+      stress: {
+        title: "Solutions for Stress 💖",
+        remedies: [
+          `Practice yoga & deep breathing. <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank">Watch on YouTube</a>`,
+          `Listen to calming music. <a href="https://open.spotify.com/playlist/37i9dQZF1DX3rxVfibe1L0" target="_blank">Play on Spotify</a>`,
+          "Drink chamomile tea."
+        ],
+        products: {
+          Philippines: ["Brewed Chamomile Tea", "Zen Zest Lavender Oil"],
+          USA: ["Yogi Stress Relief Tea", "Bath & Body Works Aromatherapy Set"],
+          UK: ["Pukka Relax Tea", "Neal’s Yard Lavender Oil"]
+        }
+      },
+      hairloss: {
+        title: "Solutions for Hair Loss 💇‍♀️",
+        remedies: ["Use mild shampoo", "Massage scalp with oil", "Eat protein-rich foods"],
+        products: {
+          Philippines: ["Human Nature Strengthening Shampoo", "Novuhair Lotion"],
+          USA: ["Rogaine", "OGX Biotin Shampoo"],
+          UK: ["Alpecin C1 Shampoo", "Nanogen Hair Serum"]
+        }
+      },
+      acne: {
+        title: "Solutions for Acne 🌼",
+        remedies: ["Wash face twice daily", "Use salicylic acid cleanser", "Avoid oily food"],
+        products: {
+          Philippines: ["Celeteque Acne Solutions", "Belo AcnePro Toner"],
+          USA: ["Neutrogena Acne Wash", "CeraVe Acne Cleanser"],
+          UK: ["The Body Shop Tea Tree Oil", "La Roche-Posay Effaclar Duo"]
+        }
+      },
+      pimples: {
+        title: "Solutions for Pimples 😳",
+        remedies: ["Apply ice for swelling", "Use spot treatments", "Keep skin clean"],
+        products: {
+          Philippines: ["Belo Pimple Gel", "QuickFX Pimple Eraser"],
+          USA: ["Clean & Clear Advantage Spot Treatment", "Mario Badescu Drying Lotion"],
+          UK: ["Boots Tea Tree Spot Stick", "La Roche-Posay Effaclar A.I."]
+        }
+      },
+      dandruff: {
+        title: "Solutions for Dandruff ❄️",
+        remedies: ["Use anti-dandruff shampoo", "Avoid scratching scalp", "Rinse with lemon water"],
+        products: {
+          Philippines: ["Head & Shoulders", "Moringa-O2 Herbal Shampoo"],
+          USA: ["Nizoral A-D", "Head & Shoulders Clinical"],
+          UK: ["T/Gel Therapeutic Shampoo", "Selsun Blue"]
+        }
+      },
+      darkcircles: {
+        title: "Solutions for Dark Circles 👀",
+        remedies: ["Get enough sleep", "Apply cold compress", "Use under-eye creams"],
+        products: {
+          Philippines: ["Olay Eyes Cream", "Celeteque Brightening Eye Tuck"],
+          USA: ["The Ordinary Caffeine Solution", "Kiehl’s Eye Cream"],
+          UK: ["No7 Radiance Eye Cream", "Clinique All About Eyes"]
+        }
+      },
+      periodpain: {
+        title: "Solutions for Period Pain 🌙",
+        remedies: ["Use heating pad", "Drink ginger tea", "Light exercise helps"],
+        products: {
+          Philippines: ["Midol", "Belo Hot Compress Pad"],
+          USA: ["Advil Menstrual Pain", "ThermaCare HeatWraps"],
+          UK: ["Feminax Ultra", "Deep Heat Patch"]
+        }
+      },
+      dryskin: {
+        title: "Solutions for Dry Skin 🧴",
+        remedies: ["Moisturize twice daily", "Use gentle cleansers", "Drink more water"],
+        products: {
+          Philippines: ["Human Nature Moisturizer", "Vaseline Lotion"],
+          USA: ["CeraVe Moisturizing Cream", "Aveeno Daily Moisturizer"],
+          UK: ["E45 Cream", "Simple Rich Moisturizer"]
+        }
+      },
+      oilyface: {
+        title: "Solutions for Oily Face ✨",
+        remedies: ["Use oil-free products", "Blot excess oil", "Clay masks weekly"],
+        products: {
+          Philippines: ["Ever Bilena Oil Control Sheet", "Celeteque Hydration Toner"],
+          USA: ["Clean & Clear Oil Sheets", "Neutrogena Oil-Free Moisturizer"],
+          UK: ["Boots Oil Control Papers", "Body Shop Seaweed Cleanser"]
+        }
+      },
+      chappedlips: {
+        title: "Solutions for Chapped Lips 💋",
+        remedies: ["Use lip balm frequently", "Exfoliate with sugar scrub", "Stay hydrated"],
+        products: {
+          Philippines: ["Human Nature Lip Balm", "Vaseline Lip Therapy"],
+          USA: ["Burt’s Bees Lip Balm", "Carmex"],
+          UK: ["Nivea Lip Butter", "Blistex"]
+        }
+      },
+      splitends: {
+        title: "Solutions for Split Ends ✂️",
+        remedies: ["Trim hair regularly", "Avoid heat styling", "Use hair serums"],
+        products: {
+          Philippines: ["Cream Silk Conditioner", "Vitress Hair Repair Serum"],
+          USA: ["Olaplex Hair Perfector", "Garnier Hair Serum"],
+          UK: ["Aussie 3 Minute Miracle", "Tresemme Split Remedy"]
+        }
+      },
+      weightgain: {
+        title: "Solutions for Weight Gain ⚖️",
+        remedies: ["Eat balanced diet", "Exercise daily", "Track calories"],
+        products: {
+          Philippines: ["Fitbar Snack Bars", "Century Tuna Light"],
+          USA: ["MyFitnessPal App", "Quest Protein Bars"],
+          UK: ["SlimFast Shake", "Grenade Protein Bars"]
+        }
+      },
+      weightloss: {
+        title: "Solutions for Weight Loss 🏃‍♀️",
+        remedies: ["Eat in calorie deficit", "Cardio & strength training", "Avoid sugary drinks"],
+        products: {
+          Philippines: ["Fitness First Gym Plan", "Herbalife Shake"],
+          USA: ["Weight Watchers", "Atkins Diet Snacks"],
+          UK: ["Slimming World", "Huel Shake"]
+        }
+      },
+      selfconfidence: {
+        title: "Solutions for Low Confidence 🌟",
+        remedies: [
+          `Practice positive affirmations. <a href="https://www.youtube.com/watch?v=AXwFQ4cE_xY" target="_blank">Watch Confidence Boost Video</a>`,
+          `Watch motivational talk: <a href="https://www.youtube.com/watch?v=NUWFr_zlJfw" target="_blank">TedX Confidence Speech</a>`,
+          `Listen to podcast: <a href="https://open.spotify.com/show/7gZk5fH2fMqzFzW3n42s4v" target="_blank">The Confidence Podcast 🎧</a>`,
+          "Dress nicely & walk with good posture",
+          "Surround yourself with supportive people"
+        ],
+        products: {
+          Philippines: ["Self-Help Books", "Journaling Kit"],
+          USA: ["Headspace App", "You Are a Badass (Book)"],
+          UK: ["Calm App", "Feel the Fear and Do It Anyway (Book)"]
+        }
+      }
+    };
+
+    const problemSelect = document.getElementById("problem");
+    const countrySelect = document.getElementById("country");
+    const resultsDiv = document.getElementById("results");
+
+    function showResults() {
+      const problem = problemSelect.value;
+      const country = countrySelect.value;
+      if (!problem || !country) {
+        resultsDiv.classList.add("hidden");
+        return;
+      }
+
+      const selected = data[problem];
+      const remedies = selected.remedies.map(r => `<li>✨ ${r}</li>`).join("");
+      const products = selected.products[country] || [`<span>No specific products found. Try general remedies.</span>`];
+      const productList = products.map(p => `<li>🛍️ ${p}</li>`).join("");
+
+      resultsDiv.innerHTML = `
+        <h2 class="text-2xl font-bold text-pink-600 mb-4">${selected.title}</h2>
+        <p class="font-medium mb-2">💡 Remedies:</p>
+        <ul class="list-disc pl-5 mb-4">${remedies}</ul>
+        <p class="font-medium mb-2">🛍️ Recommended Products in ${country}:</p>
+        <ul class="list-disc pl-5">${productList}</ul>
+      `;
+      resultsDiv.classList.remove("hidden");
+    }
+
+    problemSelect.addEventListener("change", showResults);
+    countrySelect.addEventListener("change", showResults);
+  </script>
+</body>
+</html>
